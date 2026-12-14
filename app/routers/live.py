@@ -2,7 +2,7 @@ from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from pydantic import ValidationError
 from sqlalchemy import select
 
-from app.auth import user_from_token
+from app.security import user_from_token
 from app.database import SessionLocal
 from app.models import Bid, Lot
 from app.realtime import manager
