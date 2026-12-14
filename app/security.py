@@ -1,4 +1,3 @@
-import os
 from datetime import datetime, timedelta, timezone
 
 import jwt
@@ -8,12 +7,11 @@ from pwdlib import PasswordHash
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.database import get_db
 from app.models import User
 
-SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret-change-me")
 ALGORITHM = "HS256"
-TOKEN_MINUTES = 60
 
 passwords = PasswordHash.recommended()
 oauth2 = OAuth2PasswordBearer(tokenUrl="/auth/token")
@@ -27,15 +25,15 @@ def check_password(password: str, password_hash: str) -> bool:
     return passwords.verify(password, password_hash)
 
 
-def make_token(name: str) -> str:
-    expires = datetime.now(timezone.utc) + timedelta(minutes=TOKEN_MINUTES)
-    return jwt.encode({"sub": name, "exp": expires}, SECRET_KEY, algorithm=ALGORITHM)
+def create_access_token(name: str) -> str:
+    expires = datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_minutes)
+    return jwt.encode({"sub": name, "exp": expires}, settings.secret_key, algorithm=ALGORITHM)
 
 
 def user_from_token(db: Session, token: str) -> User | None:
     """The user a token belongs to, or None if the token is bad, expired or the user is gone."""
     try:
-        name = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM]).get("sub")
+        name = jwt.decode(token, settings.secret_key, algorithms=[ALGORITHM]).get("sub")
     except jwt.PyJWTError:
         return None
     if not name:
