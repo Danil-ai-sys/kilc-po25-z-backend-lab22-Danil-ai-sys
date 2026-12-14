@@ -6,7 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.auth import check_password, get_current_user, hash_password, make_token
+from app.security import check_password, create_access_token, get_current_user, hash_password
 from app.database import get_db
 from app.models import User
 from app.schemas import UserIn, UserOut
@@ -34,7 +34,7 @@ def login(form: Annotated[OAuth2PasswordRequestForm, Depends()], db: Session = D
     user = db.scalar(select(User).where(User.name == form.username))
     if user is None or not check_password(form.password, user.password_hash):
         raise HTTPException(401, "Wrong name or password", headers={"WWW-Authenticate": "Bearer"})
-    return {"access_token": make_token(user.name), "token_type": "bearer"}
+    return {"access_token": create_access_token(user.name), "token_type": "bearer"}
 
 
 @router.get("/users/me", response_model=UserOut)
