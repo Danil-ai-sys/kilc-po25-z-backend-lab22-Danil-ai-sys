@@ -3,7 +3,6 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
-from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.security import check_password, create_access_token, get_current_user, hash_password
@@ -16,15 +15,9 @@ router = APIRouter(tags=["users"])
 
 @router.post("/users", status_code=201, response_model=UserOut)
 def register(body: UserIn, db: Session = Depends(get_db)):
-    if db.scalar(select(User).where(User.name == body.name)):
-        raise HTTPException(409, "This name is taken")
     user = User(name=body.name, password_hash=hash_password(body.password))
     db.add(user)
-    try:
-        db.commit()
-    except IntegrityError:
-        db.rollback()
-        raise HTTPException(409, "This name is taken")
+    db.commit()
     db.refresh(user)
     return user
 
