@@ -27,6 +27,7 @@ class Lot(Base):
 
 
 class Bid(Base):
+    __tablename__ = "bids"
     __table_args__ = (CheckConstraint("amount > 0", name="bid_amount_positive"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
