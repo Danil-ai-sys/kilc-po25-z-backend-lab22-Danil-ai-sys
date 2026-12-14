@@ -1,4 +1,4 @@
-from sqlalchemy import ForeignKey, String
+from sqlalchemy import CheckConstraint, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -28,6 +28,7 @@ class Lot(Base):
 
 class Bid(Base):
     __tablename__ = "bids"
+    __table_args__ = (CheckConstraint("amount > 0", name="bid_amount_positive"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     amount: Mapped[int]
