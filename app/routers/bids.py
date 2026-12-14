@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.auth import get_current_user
+from app.security import get_current_user
 from app.database import get_db
 from app.models import Bid, Lot, User
 from app.schemas import BidIn, BidOut, bid_out
