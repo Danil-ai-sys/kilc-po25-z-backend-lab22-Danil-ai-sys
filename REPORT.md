@@ -1,24 +1,19 @@
 # Report, lab 22
 
-**Name:**
-**Group:**
-**My reviewer:**
+**Name: Sobar Danil**
+**Group: PO 25-Z**
 
 ## Links
 
 - My `settings` PR:
 - My `conflicts` PR:
-- My review on my partner's `settings` PR:
-- My review on my partner's `conflicts` PR:
-
-## Review
-
-The most useful comment I got from my reviewer, and what I changed because of it.
-
-The one thing I found in my partner's code.
 
 ## Check
 
 Why is `.env` in `.gitignore`, but `.env.example` is committed? One or two sentences.
 
+`.env` holds real secrets (the signing key, passwords), so it must never get into git history, where anyone with access to the repository could read it. `.env.example` has only fake placeholder values and shows which variables the app needs, so a new developer can copy it to `.env` and fill in their own.
+
 Pydantic already answers 422 to a bad value in a request. Give one case where only the CHECK rule in the database stops a bad row.
+
+Pydantic checks only data that comes through the API. If a bid with a negative amount is written by something else, such as a script, a manual SQL query, another service, or a new endpoint where someone forgot the validation, Pydantic never sees it, and only the CHECK rule `amount > 0` in the database refuses the row.
