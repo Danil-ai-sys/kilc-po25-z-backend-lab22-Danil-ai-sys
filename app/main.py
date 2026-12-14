@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app import models  # noqa: F401  (registers the tables)
+from app.config import settings
 from app.database import Base, engine
 from app.routers import bids, live, lots, users
 
@@ -13,7 +14,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Live auction", lifespan=lifespan)
+app = FastAPI(title=settings.app_name, lifespan=lifespan)
 
 app.include_router(users.router)
 app.include_router(lots.router)
