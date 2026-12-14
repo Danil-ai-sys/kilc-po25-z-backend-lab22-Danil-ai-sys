@@ -6,7 +6,7 @@
 ## Links
 
 - My `settings` PR: https://github.com/Danil-ai-sys/kilc-po25-z-backend-lab22-Danil-ai-sys/pull/2
-- My `conflicts` PR:
+- My `conflicts` PR: https://github.com/Danil-ai-sys/kilc-po25-z-backend-lab22-Danil-ai-sys/pull/1
 
 ## Check
 
